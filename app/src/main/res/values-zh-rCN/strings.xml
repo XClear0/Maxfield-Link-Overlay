@@ -20,6 +20,13 @@
     </plurals>
     <string name="select_plan_file">选择 Maxfield 规划文件</string>
     <string name="import_plan_content_description">导入 Maxfield 规划文件</string>
+    <string name="shared_plan_title">导入分享的规划</string>
+    <string name="shared_plan_reading">正在读取分享的文件…</string>
+    <string name="shared_plan_file_required">请分享单个 Maxfield TXT 或 CSV 文件，不要发送链接或纯文本。</string>
+    <string name="shared_plan_import">导入为新规划</string>
+    <plurals name="shared_plan_link_count">
+        <item quantity="other">共 %d 条连线。导入会新建一份规划，不会覆盖已有规划。</item>
+    </plurals>
     <string name="preview_placeholder">请到「选择规划」页导入或选择一份规划。</string>
     <string name="preview_current_step">当前 %1$d / %2$d  ·  Agent %3$d\n#%4$d  %5$s\n↓\n#%6$d  %7$s</string>
     <string name="reset_to_first_link">从第一条 Link 开始</string>

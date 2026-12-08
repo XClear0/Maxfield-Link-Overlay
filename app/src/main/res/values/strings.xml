@@ -23,6 +23,14 @@
     </plurals>
     <string name="select_plan_file">Select Maxfield plan file</string>
     <string name="import_plan_content_description">Import a Maxfield plan file</string>
+    <string name="shared_plan_title">Import shared plan</string>
+    <string name="shared_plan_reading">Reading the shared file…</string>
+    <string name="shared_plan_file_required">Share a single Maxfield TXT or CSV file, not a link or text.</string>
+    <string name="shared_plan_import">Import as a new plan</string>
+    <plurals name="shared_plan_link_count">
+        <item quantity="one">%d Link found. Importing creates a new plan without replacing any existing plan.</item>
+        <item quantity="other">%d Links found. Importing creates a new plan without replacing any existing plan.</item>
+    </plurals>
     <string name="preview_placeholder">Open Plans to import or select a plan.</string>
     <string name="preview_current_step">Current %1$d / %2$d  ·  Agent %3$d\n#%4$d  %5$s\n↓\n#%6$d  %7$s</string>
     <string name="reset_to_first_link">Start from the first Link</string>

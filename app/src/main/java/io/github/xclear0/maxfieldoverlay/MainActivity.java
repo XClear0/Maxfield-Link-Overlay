@@ -45,6 +45,7 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_PLAN = 40;
     private static final int REQUEST_OVERLAY = 41;
     private static final int REQUEST_NOTIFICATIONS = 42;
+    private static final String ACTION_SHOW_PLANS = "io.github.xclear0.maxfieldoverlay.SHOW_PLANS";
     private static final String PRIVACY_POLICY_URL =
             "https://xclear0.github.io/Maxfield-Link-Overlay/privacy.html";
     private static final String LICENSE_URL =
@@ -83,6 +84,11 @@ public final class MainActivity extends Activity {
     private boolean activityStarted;
     private boolean settingsPageVisible;
 
+    static Intent showPlansIntent(Context context) {
+        return new Intent(context, MainActivity.class).setAction(ACTION_SHOW_PLANS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    }
+
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(AppLanguage.localizedContext(base));
@@ -97,9 +103,19 @@ public final class MainActivity extends Activity {
         }
 
         setContentView(buildShell());
-        Tab initialTab = savedInstanceState == null ? Tab.HOME
-                : Tab.valueOf(savedInstanceState.getString(STATE_TAB, Tab.HOME.name()));
+        Tab initialTab = ACTION_SHOW_PLANS.equals(getIntent().getAction()) ? Tab.PLANS : Tab.HOME;
+        if (savedInstanceState != null) {
+            initialTab = Tab.valueOf(savedInstanceState.getString(STATE_TAB, initialTab.name()));
+        }
         showTab(initialTab);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (ACTION_SHOW_PLANS.equals(intent.getAction())) {
+            showTab(Tab.PLANS);
+        }
     }
 
     @Override
