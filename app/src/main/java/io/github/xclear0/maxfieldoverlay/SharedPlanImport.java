@@ -33,37 +33,51 @@ final class SharedPlanImport {
     private SharedPlanImport() {}
 
     static Uri document(Context context, Intent intent) {
-        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return null;
+        if (intent == null) return null;
         try {
-            Uri uri = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                    ? intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri.class)
-                    : intent.getParcelableExtra(Intent.EXTRA_STREAM);
-            ClipData clip = intent.getClipData();
-            if (clip != null) {
-                if (clip.getItemCount() != 1) return null;
-                Uri clipUri = clip.getItemAt(0).getUri();
-                if (uri == null) uri = clipUri;
-                else if (clipUri != null && !uri.equals(clipUri)) return null;
+            Uri uri;
+            if (Intent.ACTION_VIEW.equals(intent.getAction())) {
+                uri = intent.getData();
+            } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
+                uri = sharedAttachment(intent);
+            } else {
+                return null;
             }
-            // Accept only an attachment granted by the sender, never a link or file path.
+            // Accept only a document granted by the sender, never a link or file path.
             if (uri == null || uri.getAuthority() == null
                     || !ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) return null;
             return context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
                     Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED ? uri : null;
-        } catch (RuntimeException invalidShare) {
+        } catch (RuntimeException invalidIntent) {
             return null;
         }
     }
 
-    static Job read(Context context, Uri uri) {
-        ContentResolver resolver = context.getApplicationContext().getContentResolver();
-        return new Job(CompletableFuture.supplyAsync(() -> readPreview(resolver, uri), READER));
+    private static Uri sharedAttachment(Intent intent) {
+        Uri uri = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                ? intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri.class)
+                : intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        ClipData clip = intent.getClipData();
+        if (clip == null) return uri;
+        if (clip.getItemCount() != 1) return null;
+        Uri clipUri = clip.getItemAt(0).getUri();
+        if (uri == null) return clipUri;
+        return clipUri == null || clipUri.equals(uri) ? uri : null;
     }
 
-    private static Preview readPreview(ContentResolver resolver, Uri uri) {
+    static int fileRequiredMessage(boolean txtOnly) {
+        return txtOnly ? R.string.open_plan_file_required : R.string.shared_plan_file_required;
+    }
+
+    static Job read(Context context, Uri uri, boolean txtOnly) {
+        ContentResolver resolver = context.getApplicationContext().getContentResolver();
+        return new Job(CompletableFuture.supplyAsync(() -> readPreview(resolver, uri, txtOnly), READER));
+    }
+
+    private static Preview readPreview(ContentResolver resolver, Uri uri, boolean txtOnly) {
         try {
             String name = fileName(resolver, uri);
-            if (!isPlanFileName(name)) return Preview.failed(R.string.shared_plan_file_required);
+            if (!isPlanFileName(name, txtOnly)) return Preview.failed(fileRequiredMessage(txtOnly));
             return new Preview(name, PlanParser.parse(resolver.openInputStream(uri)), 0);
         } catch (PlanParser.ParseException error) {
             return Preview.failed(error.messageRes);
@@ -72,10 +86,10 @@ final class SharedPlanImport {
         }
     }
 
-    static boolean isPlanFileName(String name) {
+    static boolean isPlanFileName(String name, boolean txtOnly) {
         if (name == null || name.length() <= 4) return false;
         String lower = name.toLowerCase(Locale.ROOT);
-        return lower.endsWith(".txt") || lower.endsWith(".csv");
+        return lower.endsWith(".txt") || (!txtOnly && lower.endsWith(".csv"));
     }
 
     private static String fileName(ContentResolver resolver, Uri uri) {

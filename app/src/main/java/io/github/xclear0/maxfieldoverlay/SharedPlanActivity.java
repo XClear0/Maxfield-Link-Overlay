@@ -39,12 +39,14 @@ public final class SharedPlanActivity extends Activity {
         if (getLastNonConfigurationInstance() instanceof SharedPlanImport.Job retained) {
             job = retained;
         } else {
-            Uri uri = SharedPlanImport.document(this, getIntent());
+            Intent intent = getIntent();
+            boolean txtOnly = Intent.ACTION_VIEW.equals(intent.getAction());
+            Uri uri = SharedPlanImport.document(this, intent);
             if (uri == null) {
-                status.setText(R.string.shared_plan_file_required);
+                status.setText(SharedPlanImport.fileRequiredMessage(txtOnly));
                 return;
             }
-            job = SharedPlanImport.read(this, uri);
+            job = SharedPlanImport.read(this, uri, txtOnly);
         }
         WeakReference<SharedPlanActivity> activity = new WeakReference<>(this);
         job.result().thenAccept(result -> {

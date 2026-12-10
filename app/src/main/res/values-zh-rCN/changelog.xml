@@ -1,5 +1,6 @@
 <resources>
     <string name="changelog_title">更新日志</string>
+    <string name="changelog_v1_3_4">• 支持在文件管理器中通过「打开方式 → Maxfield Link Overlay」打开 TXT 规划，预览并确认后再导入。</string>
     <string name="changelog_v1_3_3">• 支持从 Android 分享菜单导入 Maxfield 的 TXT 和 CSV 规划。核对文件名和连线数量后，可导入为新规划，不覆盖已有规划。</string>
     <string name="changelog_v1_3_2">• 将「尚需几把钥匙」移到悬浮窗起点编号的右侧。\n• 从搜索结果选中 Link 后，可在悬浮窗显示并跳转到 Ingress，原规划进度不变。</string>
     <string name="changelog_v1_3_1">• 精简首页，移除「INGRESS 行动助手」和下方的说明文字。</string>

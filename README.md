@@ -5,7 +5,7 @@ Maxfield 已生成的 Link 行动清单，并在其他应用上方显示当前 L
 
 ## 已实现功能
 
-- 从系统文件选择器导入 Maxfield 规划，也可在文件管理器中分享 TXT 或 CSV 给本应用；
+- 从系统文件选择器导入 Maxfield 规划；也可在文件管理器中打开 TXT，或分享 TXT、CSV 给本应用；
 - 支持 `agent_assignments.txt`、`agent_N_assignment.txt` 和
   `agent_assignments.csv`；
 - 显示 Link 编号、总进度、Agent、起点 Portal 和终点 Portal；
@@ -28,7 +28,7 @@ Maxfield 已生成的 Link 行动清单，并在其他应用上方显示当前 L
    - 多人行动总控使用 `agent_assignments.txt`；
    - 某位 Agent 只看自己的任务时，使用对应的 `agent_N_assignment.txt`。
 3. 安装并打开本应用，在「选择规划」中导入 Maxfield 文件，或点选已保存的规划。
-   也可以在手机文件管理器中选中一个 TXT 或 CSV，点「分享 → Maxfield Link Overlay」，核对文件名和连线数量后导入为新规划。
+   也可以在手机文件管理器中选中 TXT，点「打开方式 → Maxfield Link Overlay」；TXT 和 CSV 都可通过「分享 → Maxfield Link Overlay」导入。核对文件名和连线数量后，再导入为新规划。
 4. 授予“显示在其他应用上层”权限；Android 13 及以上建议同时允许通知。
 5. 点击“在游戏上方显示”，再用首页的“打开 Ingress”进入已安装的游戏。
 6. 使用“上一条”和“下一条”推进规划；按住悬浮窗顶部可拖动。

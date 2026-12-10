@@ -23,8 +23,9 @@
     </plurals>
     <string name="select_plan_file">Select Maxfield plan file</string>
     <string name="import_plan_content_description">Import a Maxfield plan file</string>
-    <string name="shared_plan_title">Import shared plan</string>
-    <string name="shared_plan_reading">Reading the shared file…</string>
+    <string name="shared_plan_title">Import plan</string>
+    <string name="shared_plan_reading">Reading the plan file…</string>
+    <string name="open_plan_file_required">Open a Maxfield TXT plan file.</string>
     <string name="shared_plan_file_required">Share a single Maxfield TXT or CSV file, not a link or text.</string>
     <string name="shared_plan_import">Import as a new plan</string>
     <plurals name="shared_plan_link_count">

@@ -558,6 +558,7 @@ public final class MainActivity extends Activity {
 
     private void showChangelog() {
         LinearLayout content = page();
+        addChangelogEntry(content, "v1.3.4", R.string.changelog_v1_3_4);
         addChangelogEntry(content, "v1.3.3", R.string.changelog_v1_3_3);
         addChangelogEntry(content, "v1.3.2", R.string.changelog_v1_3_2);
         addChangelogEntry(content, "v1.3.1", R.string.changelog_v1_3_1);

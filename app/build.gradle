@@ -32,8 +32,8 @@ android {
         applicationId 'io.github.xclear0.maxfieldoverlay'
         minSdk 26
         targetSdk 36
-        versionCode 10
-        versionName '1.3.3'
+        versionCode 11
+        versionName '1.3.4'
 
         testInstrumentationRunner 'android.test.InstrumentationTestRunner'
     }
